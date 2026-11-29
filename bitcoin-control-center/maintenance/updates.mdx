@@ -22,6 +22,23 @@ In-place updates keep your data. [Back up](/bitcoin-control-center/maintenance/b
 
 ## Updating from an older version
 
+### Updating to 1.4.4
+
+There's nothing to do. Your PIN, accounts, settings, and statements carry over.
+
+- **Mac:** window resizing is smooth again.
+- **Connecting your node:** entering a `.onion` address with **Connect via Tor** off now opens a **Turn on Tor to connect** dialog.
+
+### Updating to 1.4.3
+
+There's nothing to do. Your PIN, accounts, settings, and statements carry over.
+
+- **Coinbase:** current Ed25519 and PKCS#8 API keys now connect in a guided 3-step flow, and pasted secrets clean up stray quotes and line breaks. See [Exchange accounts](/bitcoin-control-center/accounts/exchanges).
+- **Exchanges:** revoked keys prompt you to reconnect, reconnecting blocks accidentally merging a different account, and one slow exchange no longer holds up other balances.
+- **Plain xpubs:** pasting a bare `xpub` scans all four script types on Electrum and shows each balance before you save instead of defaulting to Legacy. See [Add by xpub or descriptor](/bitcoin-control-center/accounts/xpub-and-descriptors).
+- **Safer account changes:** removing an exchange or ETF account now asks to confirm first, deleting a manual transaction asks whether to change the balance, and manual sells or transfers out can no longer take a balance below zero.
+- **Portfolio and privacy:** wallet history loads faster, charts stay on screen when switching accounts, pages recover automatically after an outage, and wallet and Bitcoin icons now ship inside the app instead of loading from Hoseki's servers.
+
 ### Updating to 1.4.2
 
 There's nothing to do. Your PIN, accounts, settings, and statements carry over. ETF holdings you already added stay as they are. New ETF holdings need **Shares** above zero and a **Date Purchased** no later than today. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).

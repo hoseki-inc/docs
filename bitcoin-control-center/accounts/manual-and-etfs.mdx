@@ -58,15 +58,15 @@ Open the holding from **Accounts**.
 </Frame>
 
 - **Update Balance:** enter the new total and its date. Select **Update**. The chart changes from that date.
-- **Add Transaction:** log a **Buy**, **Sell**, **Transfer In**, or **Transfer Out**. Check **Add this amount to balance** to change the balance too.
+- **Add Transaction:** log a **Buy**, **Sell**, **Transfer In**, or **Transfer Out**. Check **Add this amount to balance** to update the balance too (it adds for Buy / Transfer In and subtracts for Sell / Transfer Out).
 
 Things to know:
 
-- With **Add this amount to balance** checked, a **Sell** or **Transfer Out** larger than the balance sets it to zero.
+- **Update** and **Add** stay disabled if the date is cleared.
+- With **Add this amount to balance** checked, Control Center refuses a **Sell** or **Transfer Out** that would take the current balance—or any saved balance on an earlier date—below zero. Update the balance first, then log it.
 - Unchecked, you may see **Transaction total would exceed the current balance**. Check **Add this amount to balance**, or update the balance first.
-- **Deleting a transaction always reverses it** in the balance, even if you didn't check **Add this amount to balance**.
-- A back-dated transaction changes the chart from its own date. So does deleting it.
-- Deleting a transaction has no confirmation.
+- **Deleting a transaction asks first** (**Delete this transaction?**). Leave the box unchecked to remove the log entry without changing the balance, or check **Subtract … BTC from the balance** (or **Add … BTC back to the balance**) to move the balance too. If leaving it unchecked would leave more in transactions than the balance, Control Center asks you to tick the box or update the balance first.
+- A back-dated transaction changes the chart from its own date. So does deleting it with the balance box checked.
 
 ## Bitcoin ETFs
 
@@ -117,18 +117,15 @@ To change a share count, remove the row and add it again.
 
 ## Removing a holding
 
-Open the holding. Select **Remove Account**.
+Open the holding. Select **Remove Account**. Control Center asks first (**Remove \<name\>?**). Select **Remove** to confirm.
 
-- **Manual Bitcoin:** Control Center asks first. Select **Remove** to confirm.
-- **ETF:** the account is removed **immediately**, with no confirmation.
-
-<Frame caption="Removing a manual holding asks first.">
+<Frame caption="Removing a manual or ETF holding asks first.">
   <img
     src="/images/accounts-manual-remove-dialog.png"
     alt="Remove Cold storage? dialog with Cancel and Remove buttons"
   />
 </Frame>
 
-<Warning>Removing deletes the account, its balance history, and its transactions. There is no undo.</Warning>
+<Warning>Removing deletes the account, its balance history, and its transactions or holdings. There is no undo.</Warning>
 
 Manual and ETF accounts can't be renamed yet. To rename one, remove it and add it again.
