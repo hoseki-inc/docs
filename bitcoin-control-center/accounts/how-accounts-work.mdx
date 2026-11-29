@@ -37,7 +37,7 @@ Each account card shows a badge.
 | **Verified** | You proved control of this wallet. | Nothing. It can go on a statement. |
 | **Pending** | Wallet added, but not yet verified. Its balance is still tracked. | Open it. Select **Continue** to [verify](/bitcoin-control-center/accounts/verify-ownership). For multisig, pick a signing device. |
 | **Connected** | Exchange key works. | Nothing. |
-| **Reconnect** | Exchange key expired or cannot be read. Balance shows "—" and is left out of totals. | Open it. Select **Reconnect Account**. |
+| **Reconnect** | Exchange key expired, was revoked, or cannot be read. Balance shows "—" and is left out of totals. | Open it. Select **Reconnect Account**. |
 | **Unverified** | A wallet you track without proving you own it, such as a [tracked xpub](/bitcoin-control-center/accounts/xpub-and-descriptors) or a [Bitkey](/bitcoin-control-center/accounts/bitkey). Manual and ETF holdings show it too. Its balance is still tracked. | Nothing. To put a wallet on a statement, [verify it](#verify-a-tracked-wallet-later). |
 
 ## The life of a wallet account
@@ -78,6 +78,6 @@ A [Bitkey](/bitcoin-control-center/accounts/bitkey) can't be verified. It stays 
 
 - **Mainnet only** for hardware wallets and multisig.
 - **Wallet scans hide empty accounts.** Ledger, COLDCARD, and Keystone only list accounts with a balance above zero. To track an empty wallet, use an [xpub or descriptor](/bitcoin-control-center/accounts/xpub-and-descriptors).
-- **Exchange keys expire after one year.** Reconnect with a fresh key.
+- **Exchange keys expire after one year** (or sooner if revoked on the exchange). Reconnect with a fresh key.
 
 Next: [manage your accounts](/bitcoin-control-center/accounts/manage-accounts).

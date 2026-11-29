@@ -50,7 +50,8 @@ keywords:
     - "Tor could not connect within two minutes": try again on another network.
     - "Bundled Tor is missing": reinstall the desktop app.
   </Accordion>
-  <Accordion title="Introduction: &quot;Couldn't connect through Tor&quot; or &quot;Couldn't connect to …&quot;">
+  <Accordion title="Introduction: &quot;Couldn't connect through Tor&quot;, &quot;Turn on Tor to connect&quot;, or &quot;Couldn't connect to …&quot;">
+    - **Turn on Tor to connect:** you entered a `.onion` address with **Connect via Tor** off. Select **OK**, turn on **Connect via Tor**, then select **Connect**.
     - **Tor:** select **Continue** to try again, or turn off **Connect via Tor**.
     - **Your node:** check the **Address**, **Port**, and **Protocol**, and that your node is on. The reason shows under the message.
     - See [Choose an Electrum server](/bitcoin-control-center/getting-started/first-run#3-choose-an-electrum-server-desktop).
@@ -101,7 +102,7 @@ keywords:
     A red field is blocking it. **Shares** must be a number above zero, with no commas. **Date Purchased** can't be after today. Also check you entered a **Display Name**. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
   </Accordion>
   <Accordion title="An exchange balance is counted twice">
-    You connected the same exchange twice. Open one and select **Remove Account**. This deletes it immediately.
+    You connected the same exchange twice. Open one, select **Remove Account**, and select **Remove** to confirm.
   </Accordion>
 </AccordionGroup>
 
@@ -154,29 +155,35 @@ keywords:
 
     - Re-copy the key. Check for extra spaces.
     - Confirm the key has the right read permission. See [Exchanges](/bitcoin-control-center/accounts/exchanges#exchange-by-exchange).
-    - **Coinbase:** use an **ECDSA** key, and paste the whole private key.
+    - **Coinbase:** both **Ed25519** and **ECDSA** keys work. Check **Read** only under **Coinbase App & Advanced Trade** and **Allow requests from any IP address**. You can paste the downloaded JSON directly into either field.
+    - **Robinhood:** turn on **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders**. US Robinhood Crypto accounts only (not Bitstamp Europe).
     - **Strike:** turn on **Read account balances**. It's off by default.
     - Create a new key and try again.
 
     | Message starts with | Fix |
     | --- | --- |
+    | **This is not a valid API Key Secret.** | Re-copy the Coinbase secret (or paste the downloaded JSON) and try again. |
     | **Invalid Strike API key** or **Strike API error** | Turn on **Read account balances**, or make a new key. |
     | **Failed to fetch Kraken balance** | Turn on **Query Funds**. Paste Kraken's Private Key into **Secret Key**. |
-    | **Failed to list Coinbase accounts** | Use an **ECDSA** key with **View** access. |
+    | **Failed to list Coinbase accounts** | Check the key has **Read** access under **Coinbase App & Advanced Trade** and allows requests from any IP address. |
     | **No BTC account found in Coinbase** | Create a BTC wallet in Coinbase first. |
     | **Robinhood API auth failed** | The API key and private key don't match. Make a new pair. |
+    | **We couldn't confirm which Robinhood account this key belongs to.** | Turn on **Read crypto accounts** for the key (or create a new key with it on) and try again. |
+    | **This key belongs to a different … account.** | You're reconnecting with a key from another account on that exchange. Paste a key for the original account, or select **Connect as a new account instead**. |
 
     **Refresh Balance** on an account you already added shows different messages:
 
     | Message starts with | Fix |
     | --- | --- |
+    | **Your … API key was rejected. Reconnect your account.** | The key was revoked or stopped working. Create a new key and select **Reconnect Account**. |
+    | **Couldn't refresh your … balance right now.** | The exchange didn't answer in time or returned a bad reply. Wait a moment and select **Refresh Balance**. |
     | **Kraken error:** | Check the key still has **Query Funds**. Make a new key if needed. |
-    | **Coinbase error:** | Check the key still exists with **View** access. |
+    | **Coinbase error:** | Check the key still exists with **Read** access. |
     | **No BTC account found** | Your Coinbase BTC wallet is gone. Create one in Coinbase. |
     | **No BTC balance found in Strike account** | Strike didn't return a BTC balance. This usually means it's zero. |
   </Accordion>
   <Accordion title="Exchange shows &quot;Reconnect&quot;">
-    Keys expire in Control Center after one year, or after a restore without the key file. **Refresh Balance** may say "Exchange credentials are unavailable or expired." Create a new key. Open the account. Select **Reconnect Account**.
+    Keys expire in Control Center after one year, or sooner if the key is revoked or rejected by the exchange, or after a restore without the key file. **Refresh Balance** may say "Exchange credentials are unavailable or expired." or "Your … API key was rejected." Create a new key. Open the account. Select **Reconnect Account**.
   </Accordion>
   <Accordion title="&quot;API rate limit exceeded&quot;">
     Strike or Robinhood is limiting requests. Wait a few minutes and select **Refresh Balance**.

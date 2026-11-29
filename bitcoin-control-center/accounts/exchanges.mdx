@@ -37,23 +37,24 @@ Control Center reads your exchange balance with an **API key** you create on the
 
 | Exchange | Where to create the key | Permissions to turn on | What you paste |
 | --- | --- | --- | --- |
-| **Coinbase** | [coinbase.com/settings/api](https://www.coinbase.com/settings/api) | **View (Read-Only)** only. Under Advanced, pick **ECDSA**. | API Key Name and the whole Private Key |
+| **Coinbase** | [Coinbase Developer Platform](https://portal.cdp.coinbase.com) | **Read** only under **Coinbase App & Advanced Trade**, with **Allow requests from any IP address**. Ed25519 and ECDSA keys both work. | **API Key ID** and **API Key Secret** (or paste the downloaded JSON into either field) |
 | **Kraken** | [Kraken API settings](https://www.kraken.com/c/account-settings/api) | **Query Funds** and **Query Ledger Entries** only | API Key, and Kraken's Private Key in **Secret Key** |
-| **Robinhood** | [Robinhood Crypto settings](https://robinhood.com/account/crypto) | Read-only API credential | Account name, API key (`rh-api-…`), and your base64 private key |
+| **Robinhood** | [Robinhood Crypto settings](https://robinhood.com/account/crypto) | **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders** only (US accounts only) | Account name, API key (`rh-api-…`), and your base64 private key |
 | **Strike** | [Strike developer dashboard](https://dashboard.strike.me/developer/api-keys) | **Read account balances** only. It's off by default. | Account name and API key |
 
 <Tabs>
   <Tab title="Coinbase">
-    1. Select **Create API Key**. Name it, for example "Bitcoin Control Center".
-    2. Under **Advanced**, select **ECDSA (Legacy SDKs)**. Control Center needs an ECDSA key.
-    3. Under **Permissions**, check **View (Read-Only)** only.
-    4. Select **Create & Download**. Paste the API Key Name, such as `organizations/…/apiKeys/…`.
-    5. Paste the whole Private Key, from `-----BEGIN EC PRIVATE KEY-----` to `-----END EC PRIVATE KEY-----`.
+    Control Center walks you through three steps (**Find API Keys**, **Configure key**, **Paste key**):
 
-    <Frame caption="Coinbase fields and setup steps.">
+    1. Select **Open Coinbase** and sign in to [Coinbase Developer Platform](https://portal.cdp.coinbase.com). Open **Menu** → **Settings** → **API Keys** → **Create secret API key**.
+    2. Give the key a nickname (such as "Bitcoin Control Center") and check **Allow requests from any IP address**.
+    3. Under **Coinbase App & Advanced Trade**, choose your portfolio (such as **Primary**) and check **Read** only. Leave **Trade**, **Transfer**, and **Receive** unchecked. Select **Create**.
+    4. Select **I have my key**. Paste your **API Key ID** and **API Key Secret**. Both **Ed25519** and **ECDSA** (including PKCS#8) keys work. You can also paste the downloaded JSON into either field to fill both automatically; stray quotes and line breaks are cleaned up.
+
+    <Frame caption="Coinbase's 3-step setup and key fields.">
       <img
         src="/images/accounts-exchange-coinbase-guide.png"
-        alt="Connect Coinbase Account form with API Key Name, Private Key, and setup steps"
+        alt="Paste your Coinbase API key step with 3-step guide header, API Key ID, and API Key Secret fields"
       />
     </Frame>
 
@@ -77,8 +78,10 @@ Control Center reads your exchange balance with an **API key** you create on the
   </Tab>
   <Tab title="Robinhood">
     1. Create an Ed25519 key pair with the script in Robinhood's API docs. Save both keys.
-    2. In Robinhood Crypto settings, create an API credential with your **public** key.
+    2. In Robinhood Crypto settings, create an API credential with your **public** key. Under **Permissions**, check **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders**. Leave trading and withdrawal permissions unchecked.
     3. Paste the API key (`rh-api-…`) and your base64 **private** key.
+
+    <Note>Robinhood connect works with US Robinhood Crypto accounts only. It does not cover Bitstamp Europe.</Note>
 
     <Frame caption="Robinhood fields and setup steps.">
       <img
@@ -106,11 +109,15 @@ Control Center reads your exchange balance with an **API key** you create on the
 - Balances refresh when you open **Accounts** or **Portfolio**, and in the background.
 - To refresh now, open the account and select **Refresh Balance**.
 
-## Reconnect once a year
+## Reconnect once a year (or if a key stops working)
 
-Exchange keys expire in Control Center **after one year**. The card then shows **Reconnect**, and the balance shows "—". It is left out of your totals.
+Exchange keys expire in Control Center **after one year**, or sooner if the key is revoked or rejected by the exchange. The card then shows **Reconnect** (and **Expired** on the account page), and the balance shows "—". It is left out of your totals.
 
 To fix it, create a new key. Open the account. Select **Reconnect Account**. You see **Coinbase Reconnected!** (or your exchange's name). Select **View Coinbase**. Your history is kept.
+
+If you paste a key that belongs to a **different** account on that exchange, Control Center blocks the reconnect (**Different Coinbase account**, or your exchange's name) so two accounts don't merge. Paste a key for the original account, or select **Connect as a new account instead**.
+
+For Robinhood, make sure **Read crypto accounts** is enabled on the key so Control Center can confirm it matches the same account.
 
 You also need to reconnect if you restore the database without its key file. See [Backup and restore](/bitcoin-control-center/maintenance/backup-restore).
 
@@ -134,7 +141,7 @@ This adds detail to the account's history in Control Center. Strike still doesn'
 
 ## Things to watch
 
-<Warning>**Remove Account** deletes an exchange account and all its history **immediately**. There is no confirmation and no undo.</Warning>
+<Warning>**Remove Account** asks you to confirm first (**Remove \<name\>?**). Selecting **Remove** deletes the exchange account and all its history with no undo.</Warning>
 
 - **Connect each key once.** Connecting the same exchange twice counts its balance twice.
 - **Exchanges are not on statements.** Statements cover self-custody wallets only. Ask your exchange for its own statement.

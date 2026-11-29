@@ -42,13 +42,13 @@ Not sure where to find your xpub? See [Find your xpub](/bitcoin-control-center/w
 
 3. Enter a **Display Name**.
 4. Paste the **xpub or Descriptor**. Control Center shows what it found, such as "Single-sig, Native SegWit (P2WPKH)" or "Multisig, 2 of 3".
-5. If you pasted a plain `xpub`, pick the **Script Type**.
+5. If you pasted a plain `xpub`, Control Center scans all four script types on Electrum (**Checking Electrum…**) and shows each balance on its card. If only one has a balance, it's selected for you. Otherwise pick the **Script Type**.
 6. Select **Track Wallet**.
 
-<Frame caption="Paste an xpub or descriptor. Pick the script type for a plain xpub.">
+<Frame caption="Paste an xpub or descriptor. For a plain xpub, Control Center scans each script type before you save.">
   <img
     src="/images/accounts-track-form.png"
-    alt="Track an xpub or Descriptor form with a display name, an xpub, and Native SegWit selected"
+    alt="Track an xpub or Descriptor form with a display name, a plain xpub, and script type cards showing address prefixes and scanned balances"
   />
 </Frame>
 
@@ -79,13 +79,13 @@ Use this to put a single-signature wallet on a statement when Control Center can
 1. Select **Add Account** → **Manually Sign**.
 2. Enter a **Display name**.
 3. Paste an **account descriptor or extended public key**.
-4. If you pasted an `xpub`, pick the **script type**.
+4. If you pasted a plain `xpub`, Control Center scans all four script types on Electrum (**Checking Electrum…**) and shows each balance on its card. If only one has a balance, it's selected for you. Otherwise pick the **script type**.
 5. Select **Add Account**.
 
-<Frame caption="Paste a descriptor or xpub. Pick the script type for an xpub.">
+<Frame caption="Paste a descriptor or xpub. For a plain xpub, Control Center scans each script type before you add the account.">
   <img
     src="/images/accounts-xpub-form.png"
-    alt="Manually Sign form with Display name, extended public key, and script type options"
+    alt="Manually Sign form with Display name, extended public key, and script type cards showing address prefixes and scanned balances"
   />
 </Frame>
 
@@ -111,9 +111,9 @@ Match the start of your receive addresses.
 | `bc1q` | Native SegWit (P2WPKH) |
 | `bc1p` | Taproot (P2TR) |
 
-A plain `xpub` starts on **Legacy (P2PKH)**. Change it if your addresses don't start with `1`.
+For a plain `xpub`, Control Center checks Electrum for all four script types and shows each balance (or **Balance unavailable** if Electrum can't be reached) before you save. It does not preselect Legacy. If only one type has a balance, Control Center selects it automatically; if all four are empty, pick the one matching your receive addresses.
 
-Balance is zero after adding? You picked the wrong type. Going back adds a second account; it doesn't fix the first. Open the wrong account, select **Abandon**, and add the wallet again.
+Picked the wrong type in **Manually Sign**? Going back adds a second account; it doesn't fix the first. Open the wrong account, select **Abandon**, and add the wallet again.
 
 ### Sign the message
 
