@@ -55,7 +55,22 @@ The same sync status as Portfolio shows next to **Last 30 Days** when balances a
 Select accounts on the left to see just those. **All accounts** shows everything. On a narrow window, use the **Filter accounts** button instead.
 
 - **Generate Statement** checks the verified wallets you filtered to. If your filter has none, check the wallets you want on the next screen.
-- Exchanges marked **Reconnect needed** can't be selected. Select them to reconnect.
+- Select an **Expired** exchange to reconnect it. It stays out of the chart until then.
+
+### Strike history
+
+[Choose Stacks](/bitcoin-control-center/accounts/exchanges#change-what-counts) changes the chart back to the first time Control Center recorded each balance separately. Older snapshots stay as they were.
+
+[Import Strike activity](/bitcoin-control-center/accounts/exchanges#strike-transaction-history) to fill in the period before the first saved balance. Only the counted side of a transfer affects your total.
+
+```mermaid
+flowchart LR
+  A["Move BTC between Stacks"] --> B{"Which Stacks count?"}
+  B -- "Both" --> C["Total stays the same"]
+  B -- "Only the source" --> D["Total falls"]
+  B -- "Only the destination" --> E["Total rises"]
+  B -- "Neither" --> C
+```
 
 ### Sync status
 
@@ -73,7 +88,7 @@ Seeing **Last synced** or **Can't reach Electrum** for a while? Check your [Elec
 
 ### Date ranges
 
-Choose **7D**, **30D**, **90D** (default), **1Y**, **All**, or **Custom**.
+One range controls both charts. Choose **7D**, **30D**, **90D** (default), **1Y**, **All**, or **Custom**.
 
 <Frame caption="Pick any start and end date with Custom.">
   <img
@@ -104,12 +119,12 @@ The **monthly** bars show the net change for each month.
     Only confirmed transactions count. Wait for one confirmation.
   </Accordion>
   <Accordion title="My total dropped suddenly">
-    Check for an exchange showing **Reconnect**, or a wallet you archived. Neither counts in the total.
+    Check for an exchange showing **Expired**, or a wallet you archived. Neither counts in the total.
   </Accordion>
   <Accordion title="The USD change doesn't match my gains">
     USD figures use today's price for every past change. They are not profit or loss.
   </Accordion>
   <Accordion title="My history has gaps">
-    Control Center records snapshots only while it runs. Exchange and manual history between runs can be missing. Wallet history is rebuilt from the blockchain.
+    Without a purchase date, ETF history starts when you add the holding. Control Center records snapshots only while it runs. Exchange and manual history between runs can be missing. Wallet history is rebuilt from the blockchain.
   </Accordion>
 </AccordionGroup>

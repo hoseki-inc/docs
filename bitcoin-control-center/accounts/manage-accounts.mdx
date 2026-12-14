@@ -23,6 +23,8 @@ Open any account from **Accounts** to manage it.
 | Delete with history | From **Archived**, **Delete Permanently** | **Remove Account** | **Remove Account** |
 | Undo | **Restore** | No | No |
 
+For Strike, select the layers icon beside **Amount** to [choose which Stacks count](/bitcoin-control-center/accounts/exchanges#change-what-counts).
+
 ## Archive a wallet
 
 Archive a wallet you no longer use. Control Center stops tracking it but keeps its history.
@@ -30,7 +32,7 @@ Archive a wallet you no longer use. Control Center stops tracking it but keeps i
 1. Open the wallet. Select **Archive Account**.
 2. Read the message. Select **Archive**.
 
-**Archive** is greyed out if Control Center can't read the current balance. You see "We could not determine this account's current balance." Check your [Electrum connection](/bitcoin-control-center/help/troubleshooting#connection), then try again.
+Wait for **Checking the current balance before this account can be archived…** to clear. **Archive** is greyed out if Control Center can't read the current balance. You see "We could not determine this account's current balance." Check your [Electrum connection](/bitcoin-control-center/help/troubleshooting#connection), then try again.
 
 <Frame caption="Archiving keeps the wallet's history.">
   <img
@@ -43,7 +45,7 @@ Archive a wallet you no longer use. Control Center stops tracking it but keeps i
 
 Archived wallets appear under **Archived** at the bottom of **Accounts**. From there:
 
-- **Restore** brings the wallet back.
+- **Restore** brings the wallet back. Check here first if adding a wallet says it already exists.
 - **Delete Permanently** removes it and all its history. This can't be undone.
 
 Past balances of archived wallets still show in your **All accounts** history.
