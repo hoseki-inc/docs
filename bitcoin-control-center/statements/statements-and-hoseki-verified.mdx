@@ -39,9 +39,15 @@ The holder created the PDF in Bitcoin Control Center, on their own device.
 
 - **Only verified wallets** can go on a statement. [Verify ownership](/bitcoin-control-center/accounts/verify-ownership) first. Pending and **Unverified** wallets, such as tracked xpubs and Bitkeys, are left out.
 - **Exchanges, manual, and ETF holdings are never included.** Ask your exchange for its own statement.
-- **On StartOS,** Mempool must be running.
+- **On StartOS,** check that your local Mempool or the instance in **Mempool URL Override** is running.
 
-No verified wallets yet? The heading says **First, Connect an Account.** Select **Connect Wallet**.
+No verified wallets yet? The heading says **First, Connect an Account.** Select **Connect Wallet**. Already started? Open **Accounts** and finish the pending wallet.
+
+<Frame>
+  <img src="/images/statements-no-wallet.png" alt="First, Connect an Account with Connect Wallet and a sample statement" />
+</Frame>
+
+<Note>**Error loading accounts**? Open **Accounts** and retry loading your wallets. If you see **Connect Your First Account** during an error, check the list before adding another wallet.</Note>
 
 ## Create a statement
 
@@ -98,6 +104,8 @@ No verified wallets yet? The heading says **First, Connect an Account.** Select 
 The form starts with the last 3 months. Dates use your device's time zone.
 
 ## Full Period or Monthly
+
+Both formats use the same file name for a given statement. Rename the first PDF before saving the other format.
 
 **Download** saves the format you're viewing.
 

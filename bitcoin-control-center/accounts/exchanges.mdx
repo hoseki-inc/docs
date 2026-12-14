@@ -7,6 +7,8 @@ keywords:
   - "kraken"
   - "robinhood"
   - "strike"
+  - "strike stacks"
+  - "activity export"
   - "api key"
   - "exchange"
   - "reconnect"
@@ -24,12 +26,12 @@ Control Center reads your exchange balance with an **API key** you create on the
     On the exchange, create an API key with the permissions in the table below.
   </Step>
   <Step title="Add the account">
-    Select **Add Account** → your exchange.
+    Open **Accounts**. Select **Add Your First Account** or **Add Account**, then your exchange.
   </Step>
   <Step title="Paste and connect">
-    Paste the key fields. Select **Connect Account**.
+    Fill in the key fields. For Strike, select **Continue** and [choose your balances](#strike-stacks). For other exchanges, select **Connect Account**.
 
-    You see **Coinbase Connected!** (or your exchange's name) and its balance. Select **View Coinbase** or **Connect Another Account**.
+    On the success screen, select **View Coinbase** (or your exchange’s name) or **Connect Another Account**.
   </Step>
 </Steps>
 
@@ -39,14 +41,14 @@ Control Center reads your exchange balance with an **API key** you create on the
 | --- | --- | --- | --- |
 | **Coinbase** | [Coinbase Developer Platform](https://portal.cdp.coinbase.com) | **Read** only under **Coinbase App & Advanced Trade**, with **Allow requests from any IP address**. Ed25519 and ECDSA keys both work. | **API Key ID** and **API Key Secret** (or paste the downloaded JSON into either field) |
 | **Kraken** | [Kraken API settings](https://www.kraken.com/c/account-settings/api) | **Query Funds** and **Query Ledger Entries** only | API Key, and Kraken's Private Key in **Secret Key** |
-| **Robinhood** | [Robinhood Crypto settings](https://robinhood.com/account/crypto) | **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders** only (US accounts only) | Account name, API key (`rh-api-…`), and your base64 private key |
+| **Robinhood** | [Robinhood Crypto settings](https://robinhood.com/account/crypto) | **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders** only (US accounts only) | **Account Name**, **API Key** and **Private Key (Base64)** |
 | **Strike** | [Strike developer dashboard](https://dashboard.strike.me/developer/api-keys) | **Read account balances** only. It's off by default. | Account name and API key |
 
 <Tabs>
   <Tab title="Coinbase">
     Control Center walks you through three steps (**Find API Keys**, **Configure key**, **Paste key**):
 
-    1. Select **Open Coinbase** and sign in to [Coinbase Developer Platform](https://portal.cdp.coinbase.com). Open **Menu** → **Settings** → **API Keys** → **Create secret API key**.
+    1. Select **Open Coinbase** and sign in to [Coinbase Developer Platform](https://portal.cdp.coinbase.com). Open **Menu** → **Settings** → **API Keys** → **Create secret API key**. Back in Control Center, select **Next**.
     2. Give the key a nickname (such as "Bitcoin Control Center") and check **Allow requests from any IP address**.
     3. Under **Coinbase App & Advanced Trade**, choose your portfolio (such as **Primary**) and check **Read** only. Leave **Trade**, **Transfer**, and **Receive** unchecked. Select **Create**.
     4. Select **I have my key**. Paste your **API Key ID** and **API Key Secret**. Both **Ed25519** and **ECDSA** (including PKCS#8) keys work. You can also paste the downloaded JSON into either field to fill both automatically; stray quotes and line breaks are cleaned up.
@@ -79,21 +81,21 @@ Control Center reads your exchange balance with an **API key** you create on the
   <Tab title="Robinhood">
     1. Create an Ed25519 key pair with the script in Robinhood's API docs. Save both keys.
     2. In Robinhood Crypto settings, create an API credential with your **public** key. Under **Permissions**, check **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders**. Leave trading and withdrawal permissions unchecked.
-    3. Paste the API key (`rh-api-…`) and your base64 **private** key.
+    3. Fill in **Account Name**, **API Key** (`rh-api-…`) and **Private Key (Base64)**.
 
     <Note>Robinhood connect works with US Robinhood Crypto accounts only. It does not cover Bitstamp Europe.</Note>
 
     <Frame caption="Robinhood fields and setup steps.">
       <img
         src="/images/accounts-exchange-robinhood-guide.png"
-        alt="Connect Robinhood Account form with account name, API key, private key, and setup steps"
+        alt="Connect Robinhood Account form with credentials and setup steps"
       />
     </Frame>
   </Tab>
   <Tab title="Strike">
     1. Select **Create API key**. Name it, for example "Bitcoin Control Center".
     2. Under **Account**, turn on **Read account balances**. Strike leaves it off by default. Without it, the connection fails.
-    3. Paste the API key.
+    3. Fill in **Account Name** and **API Key**. Select **Continue**.
 
     <Frame caption="Strike fields and setup steps.">
       <img
@@ -104,18 +106,61 @@ Control Center reads your exchange balance with an **API key** you create on the
   </Tab>
 </Tabs>
 
+## Strike Stacks
+
+On **Choose what counts toward your balance**, check **Bitcoin balance** for your main balance. Check each Stack you want to count. Keep at least one balance checked to continue.
+
+<Frame caption="Included shows what counts toward your total. Travel is left out.">
+  <img src="/images/accounts-strike-select.png" alt="Strike balance picker with Bitcoin balance and House fund selected" />
+</Frame>
+
+**Include new Stacks automatically** starts on. Turn it off to leave future Stacks out until you select them. Check **Included**, then select **Connect Account** → **View Strike**.
+
+- No Stacks yet? You can go straight to **Strike Connected!**
+- **This looks like a Strike account you've already connected.** Select **Back** and check **Accounts**. Adding it twice can double your total.
+
+### Change what counts
+
+Already connected before the update? Open **Accounts** → your Strike account. Select **Refresh Balance**.
+
+<Frame caption="Choose Stacks is the layers icon beside Amount.">
+  <img src="/images/accounts-strike-activity.png" alt="Strike account with the Choose Stacks tooltip, Refresh Balance and Import Strike Activity" />
+</Frame>
+
+Select **Choose Stacks**, adjust the boxes and select **Save**. Your choices affect your balance and [Portfolio history](/bitcoin-control-center/portfolio/home-and-portfolio#strike-history).
+
+<Frame>
+  <img src="/images/accounts-strike-choose.png" alt="Choose Stacks dialog with the automatic setting, Cancel and Save" />
+</Frame>
+
+| Badge | What to do |
+| --- | --- |
+| **New Stack** | Review the row marked **New**. Opening the picker clears the notice, even if you select **Cancel**. |
+| **Needs Review** | Strike names changed. Check each **Unresolved** Stack you want to count, then select **Save**. |
+
+<Frame caption="Unresolved Stacks stay out of your total until you include them.">
+  <img src="/images/accounts-strike-review.png" alt="Choose Stacks with a name change warning and an unchecked Emergency Stack" />
+</Frame>
+
 ## Keeping it up to date
 
 - Balances refresh when you open **Accounts** or **Portfolio**, and in the background.
 - To refresh now, open the account and select **Refresh Balance**.
+- **First Connected** and **Date Added** both show when you added the account. Neither shows when the key expires.
 
 ## Reconnect once a year (or if a key stops working)
 
-Exchange keys expire in Control Center **after one year**, or sooner if the key is revoked or rejected by the exchange. The card then shows **Reconnect** (and **Expired** on the account page), and the balance shows "—". It is left out of your totals.
+Exchange keys expire in Control Center **after one year**, or sooner if the key is revoked or rejected by the exchange. A red dot appears by **Accounts**. The card shows **Expired** and the balance shows "—". It is left out of your totals.
 
 To fix it, create a new key. Open the account. Select **Reconnect Account**. You see **Coinbase Reconnected!** (or your exchange's name). Select **View Coinbase**. Your history is kept.
 
-If you paste a key that belongs to a **different** account on that exchange, Control Center blocks the reconnect (**Different Coinbase account**, or your exchange's name) so two accounts don't merge. Paste a key for the original account, or select **Connect as a new account instead**.
+<Frame>
+  <img src="/images/accounts-exchange-expired.png" alt="Expired Strike account with Reconnect Account above the balance" />
+</Frame>
+
+<Warning>For Strike, use a key from the same account. Control Center can't check the account identity. Using a different account mixes its balance with the saved history. If the picker appears, review your Stacks before confirming.</Warning>
+
+For Coinbase, Kraken and Robinhood, a key for a **different** account can block the reconnect (**Different Coinbase account**, or your exchange's name) so two accounts don't merge. Paste a key for the original account, or select **Connect as a new account instead**.
 
 For Robinhood, make sure **Read crypto accounts** is enabled on the key so Control Center can confirm it matches the same account.
 
@@ -123,21 +168,29 @@ You also need to reconnect if you restore the database without its key file. See
 
 ## Strike transaction history
 
-Add Strike statements to show transaction detail.
+1. In your Strike dashboard, open **Activity** → **Generate Report**. Download the CSV.
+2. Open your Strike account in Control Center. Under **Import Strike Activity**, drop the CSV or click to browse.
+3. Check **Imported Statements** for the months you added. Open **Portfolio** to see your history.
 
-1. In Strike, open **Activity** → **Generate Report**, or **Documents** → a statement → **⋯** → **Export as CSV**.
-2. In Control Center, open your Strike account.
-3. Drop the CSV under **Account Statements**.
+Use the activity export for Stacks. It names the Stacks so Control Center can leave out moves into and out of Stacks you exclude. Monthly statements can leave those names blank.
 
-Upload the CSV, not the PDF. If a statement includes a reversed transaction, use **Activity** → **Generate Report** instead.
+<Frame caption="Choose Cancel and get the activity export if you see this warning.">
+  <img src="/images/accounts-strike-monthly.png" alt="This looks like a monthly statement dialog with Cancel and Import Anyway" />
+</Frame>
 
-| You see | Meaning |
+| What you see | What to do |
 | --- | --- |
-| **Imported N transactions (M duplicates skipped)** | It worked. Transactions already imported are skipped. |
-| **Please upload the CSV export, not the PDF.** | Download the CSV from Strike and upload that. |
-| **No Bitcoin transactions found.** | The file has no Bitcoin activity, or isn't a Strike CSV. |
+| **Your imported history is off from your balance** | Check your Stack choices. Import the activity export for the missing dates. |
+| **This looks like a monthly statement** | **Import Anyway** can leave a gap in history. Use the activity export instead, including for reversed transactions. |
+| **Please upload the CSV export, not the PDF.** | Download the CSV from Strike. |
+| **No Bitcoin transactions found.** | Check the date range and file. |
+| Import stopped partway | Drop the same file again. Control Center skips duplicates. |
 
-This adds detail to the account's history in Control Center. Strike still doesn't appear on [proof-of-ownership statements](/bitcoin-control-center/statements/statements-and-hoseki-verified), even though the upload screen says it will.
+**Remove** next to a month deletes that month's imported rows immediately. Keep the CSV so you can import it again.
+
+**Imported Statements** shows the net for all imported rows that month. **Portfolio** uses your selected balances. If a gap appears after a Stack rename, check the original CSV and [contact support](/contact) before relying on the chart.
+
+Strike history counts in **Portfolio**. Only verified wallets go on [proof-of-ownership statements](/bitcoin-control-center/statements/statements-and-hoseki-verified).
 
 ## Things to watch
 

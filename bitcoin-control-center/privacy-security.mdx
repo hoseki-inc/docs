@@ -19,7 +19,7 @@ keywords:
 - Exchange API keys, encrypted with a key stored next to your data.
 - Your PIN, stored as a one-way hash.
 
-No Hoseki account. No telemetry. Hoseki cannot see your data.
+You don’t need a Hoseki account.
 
 ## Leaves your device
 
@@ -28,6 +28,7 @@ flowchart LR
   CC["Control Center<br/>on your device"]
   CC -- "addresses you track" --> E["Electrum server"]
   CC -- "API requests" --> X["Exchanges"]
+  CC -- "update checks" --> U["bitcoincontrolcenter.com"]
   CC -- "price requests" --> P["Price source"]
   CC -- "statement lookups" --> M["mempool.space<br/>or your Electrum server"]
 ```
@@ -38,7 +39,7 @@ flowchart LR
 | Exchanges | Requests made with your API key | Use read-only keys. |
 | Price source | Price requests, no wallet data | Use your own Mempool on StartOS. |
 | mempool.space (desktop statements) | Your IP address and the transactions on your statement | Set **Statement data** to **Configured Electrum server**. |
-| bitcoincontrolcenter.com (desktop) | Your IP address, once a day. No app or wallet data. | — |
+| bitcoincontrolcenter.com | Update checks include the version and platform at most once per UTC day. They send no wallet data or device ID. A direct connection shows your IP. | On desktop, **Connect via Tor** routes checks through Tor. If Tor is unavailable, the check waits or skips. |
 | This help center | Only when you select the **?** (Help) icon: your app version, platform, and which screen you were on. No wallet data. | Open the help center in your browser instead. |
 
 <Warning>
@@ -54,7 +55,7 @@ flowchart LR
 
 ## Stay safe
 
-- Never enter a seed phrase or private key. Control Center only needs public keys. It refuses any wallet that includes an extended private key, such as an `xprv` or `zprv`. If an earlier version saved one, updating replaces it with the matching public key.
+- Import only public wallet exports. Never enter your seed phrase.
 - Use read-only exchange API keys.
 - Set a PIN you don't use elsewhere. See [PIN and lock](/bitcoin-control-center/security/pin).
 - Delete wallet export and descriptor files after you use them.

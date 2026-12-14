@@ -50,7 +50,7 @@ Supported script types: `wsh(...)`, `sh(wsh(...))`, and `sh(...)` with `multi` o
 
 To verify, enough keys to meet your quorum must include their origin, such as `[a1b2c3d4/48'/0'/0'/2']xpub…`. Exports from the apps above include it. Without it you see a message ending **…keystores have derivation paths…**. You can still [track](/bitcoin-control-center/accounts/xpub-and-descriptors) the wallet.
 
-<Warning>Never upload a file that contains a seed phrase or private key. An upload it can't read shows "Invalid file. Please check your file and try again." Control Center also refuses any private key, such as an `xprv`. See [Pasted a private key?](/bitcoin-control-center/accounts/xpub-and-descriptors#pasted-a-private-key)</Warning>
+<Note>Keep each cosigner's derivation path in the setup file. Paths can differ. If you see **Invalid file. Please check your file and try again.**, export a fresh public setup file. If your coordinator gives you a descriptor, paste it to see the reason for the error.</Note>
 
 ## Add a multisig wallet
 
@@ -118,6 +118,9 @@ Each key has an avatar at the top of the wallet page.
 When enough keys are verified, the wallet becomes **verified**.
 
 ## Device notes
+
+- **Failed to create claim** means setup couldn’t save the wallet. Check **Accounts** before starting over.
+- **Error completing challenge message**? Reopen the multisig wallet. Check which keys still need signatures. Retry with one of those devices.
 
 - **"Not a match"** means the device's key isn't in this descriptor. Check you picked the right device, passphrase, and account.
 - **"Unusual derivation path"** warnings on the device are normal. Each key signs with its own simple address.

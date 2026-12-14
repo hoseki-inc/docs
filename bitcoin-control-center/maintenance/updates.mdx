@@ -14,13 +14,39 @@ keywords:
 | --- | --- |
 | Mac / Windows | Download the new installer. Install over the old app. |
 | StartOS | Update it from **Marketplace**. StartOS shows when the Community Registry has a new version. |
-| Umbrel | Coming soon. Email [support@hoseki.app](mailto:support@hoseki.app) for help. See [Install on Umbrel](/bitcoin-control-center/getting-started/install-umbrel). |
+| Umbrel | Coming soon. Email [support@hoseki.app](mailto:support@hoseki.app) for help. |
 
 In-place updates keep your data. [Back up](/bitcoin-control-center/maintenance/backup-restore) first anyway.
 
 <Note>Sideloaded Control Center on StartOS before it was in the registry? Install it from the [Community Registry](/bitcoin-control-center/getting-started/install-startos) to get updates in **Marketplace**.</Note>
 
+## Update on StartOS
+
+Back up the service. Open **Marketplace** → **Start9 Community Registry** → **Bitcoin Control Center**. Select **Update** when available. The service page shows `1.5.1:0` for this release.
+
+Wait for Electrs to sync. Open **Web Interface** and enter your usual PIN.
+
 ## Updating from an older version
+
+### Updating to 1.5.1
+
+The desktop app wakes Tor on startup, even after a long break. If **Connect via Tor** timed out before, quit fully and reopen the updated app. See [Tor messages](/bitcoin-control-center/settings/app-settings#tor-messages).
+
+### Updating to 1.5.0
+
+- Strike now counts Stacks. Already connected? Open your Strike account and [choose which Stacks count](/bitcoin-control-center/accounts/exchanges#strike-stacks). New Stacks count automatically.
+- [Import your Strike activity export](/bitcoin-control-center/accounts/exchanges#strike-transaction-history) so Portfolio history follows your choices.
+- Portfolio uses the day you added an ETF holding if you left **Date Purchased** blank.
+
+### Updating to 1.4.6
+
+- [BlueWallet exports and multisig setup files](/bitcoin-control-center/accounts/xpub-and-descriptors#if-an-import-fails) work with more key paths. Unsupported paths now show an error.
+- The app no longer gets stuck on **PIN accepted.**
+
+### Updating to 1.4.5
+
+- [Manual holdings](/bitcoin-control-center/accounts/manual-and-etfs#manual-bitcoin) reject invalid balances and transaction amounts.
+- [Update checks](/bitcoin-control-center/privacy-security#leaves-your-device) use Tor when it's on.
 
 ### Updating to 1.4.4
 
@@ -41,7 +67,7 @@ There's nothing to do. Your PIN, accounts, settings, and statements carry over.
 
 ### Updating to 1.4.2
 
-There's nothing to do. Your PIN, accounts, settings, and statements carry over. ETF holdings you already added stay as they are. New ETF holdings need **Shares** above zero and a **Date Purchased** no later than today. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
+There's nothing to do. Your PIN, accounts, settings, and statements carry over. ETF holdings you already added stay as they are. Enter **Shares** above zero. If you add **Date Purchased**, use today or earlier. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
 
 ### Updating to 1.4.1
 
@@ -53,7 +79,6 @@ There's nothing to do. Your PIN, accounts, settings, and statements carry over.
 
 - If you have accounts, finished the introduction, or connected a server, you won't see the new Electrum server step. To change servers, see [Change it later](/bitcoin-control-center/getting-started/first-run#change-it-later).
 - On Blockstream's public server, you may see a new strip that says **Want more privacy?** Connect your node, or close it.
-- If an earlier import saved a private key, updating replaces it with the matching public key.
 
 ### Updating to 1.1.0
 
@@ -66,7 +91,7 @@ Accounts, settings, and statements carry over. See [PIN and lock](/bitcoin-contr
 
 ## Desktop update notice
 
-The desktop app checks for a new version at launch and about once a day. When one exists, a notice appears at the bottom of the window.
+The desktop app checks for a new version at launch and about every six hours. If Tor is on but unavailable, the app skips the check. When one exists, a notice appears at the bottom of the window.
 
 <Frame caption="The update notice.">
   <img
@@ -75,7 +100,7 @@ The desktop app checks for a new version at launch and about once a day. When on
   />
 </Frame>
 
-- **Download** opens [bitcoincontrolcenter.com](https://www.bitcoincontrolcenter.com) in your browser.
+- **Download** opens [bitcoincontrolcenter.com](https://www.bitcoincontrolcenter.com/#downloads) in your browser.
 - **×** hides it until you restart the app or a newer version comes out.
 
 The app does not update itself.
@@ -83,7 +108,7 @@ The app does not update itself.
 ## Update the desktop app
 
 1. Quit fully. Use **Quit** in the tray menu, not just the window's close button.
-2. Run the new installer.
+2. Download the [desktop installer](https://www.bitcoincontrolcenter.com/#downloads). Follow the [Mac or Windows steps](/bitcoin-control-center/getting-started/install-desktop#install) to replace the app in the same folder.
 3. Open the app. Enter your PIN.
 
 <Note>A statement that is generating when the app quits will fail. Generate it again after the update.</Note>

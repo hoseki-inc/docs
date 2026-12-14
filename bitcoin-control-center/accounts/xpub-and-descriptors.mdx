@@ -113,7 +113,7 @@ Match the start of your receive addresses.
 
 For a plain `xpub`, Control Center checks Electrum for all four script types and shows each balance (or **Balance unavailable** if Electrum can't be reached) before you save. It does not preselect Legacy. If only one type has a balance, Control Center selects it automatically; if all four are empty, pick the one matching your receive addresses.
 
-Picked the wrong type in **Manually Sign**? Going back adds a second account; it doesn't fix the first. Open the wrong account, select **Abandon**, and add the wallet again.
+Picked the wrong type in **Manually Sign**? **Back** and **Edit** leave the pending account in place. Starting over can create a duplicate. Open the wrong account, select **Abandon**, and add the wallet again.
 
 ### Sign the message
 
@@ -127,11 +127,14 @@ See [Verify ownership](/bitcoin-control-center/accounts/verify-ownership) for de
 
 - **Manually Sign** is single-signature only. To verify a multisig wallet, see [Multisig](/bitcoin-control-center/accounts/multisig).
 - Mainnet only on packaged apps.
-- Never paste an `xprv` or a seed phrase. Control Center only needs public keys.
 
-## Pasted a private key?
+## If an import fails
 
-Control Center refuses extended private keys, such as `xprv`, `yprv`, `zprv`, or `tprv`. That includes a descriptor with one anywhere inside it.
+**This wallet is already in Control Center**? Look under **Archived** in **Accounts** and select **Restore** if it’s there.
+
+In BlueWallet, copy the entire **Show XPUB** export. Keep the brackets and path intact. Control Center reads exports without a receive or change suffix.
+
+If Control Center rejects a path, export a fresh watch-only descriptor. Don't trim the path to make it fit. If you imported the wallet before 1.4.6, compare the balance and receive addresses with your wallet before using its history.
 
 | Where | What you see |
 | --- | --- |

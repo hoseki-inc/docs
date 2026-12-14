@@ -34,7 +34,7 @@ The third choice, **xpub or Descriptor**, tracks a wallet's live balance. See [T
 For cold storage, paper wallets, or Bitcoin held elsewhere.
 
 1. Enter a **Display Name** and **Balance (BTC)**.
-2. Set the **As of Date**. It defaults to today. The **Portfolio** chart starts the holding on this date.
+2. Set **As of Date** to today or an earlier date. It defaults to today. The **Portfolio** chart starts the holding on this date.
 3. Select **Add Holding**. You see **Holdings Added!** Select **View Holdings** or **Connect Another Account**.
 
 <Frame caption="Name and amount.">
@@ -50,7 +50,7 @@ For cold storage, paper wallets, or Bitcoin held elsewhere.
 
 Open the holding from **Accounts**.
 
-<Frame caption="Update the balance, or log a transaction.">
+<Frame caption="Set the new total or log a change. Count the amount only once.">
   <img
     src="/images/accounts-manual-details.png"
     alt="Manual holding page with Update Balance and Add Transaction sections"
@@ -60,18 +60,19 @@ Open the holding from **Accounts**.
 - **Update Balance:** enter the new total and its date. Select **Update**. The chart changes from that date.
 - **Add Transaction:** log a **Buy**, **Sell**, **Transfer In**, or **Transfer Out**. Check **Add this amount to balance** to update the balance too (it adds for Buy / Transfer In and subtracts for Sell / Transfer Out).
 
-Things to know:
+If a field turns red, use a decimal point and up to eight decimal places. Leave out commas and minus signs. A balance can be zero. A transaction must be above zero. Both have a limit of 21,000,000 BTC.
 
 - **Update** and **Add** stay disabled if the date is cleared.
-- With **Add this amount to balance** checked, Control Center refuses a **Sell** or **Transfer Out** that would take the current balance—or any saved balance on an earlier date—below zero. Update the balance first, then log it.
+- With **Add this amount to balance** checked, a **Sell** or **Transfer Out** can’t take the current or a saved balance below zero. The warning mentions a sell for both. Check the date and update the balance first if needed.
 - Unchecked, you may see **Transaction total would exceed the current balance**. Check **Add this amount to balance**, or update the balance first.
 - **Deleting a transaction asks first** (**Delete this transaction?**). Leave the box unchecked to remove the log entry without changing the balance, or check **Subtract … BTC from the balance** (or **Add … BTC back to the balance**) to move the balance too. If leaving it unchecked would leave more in transactions than the balance, Control Center asks you to tick the box or update the balance first.
+- Check your balance after deleting a **Buy** or **Transfer In**. Subtracting more than you hold can reset it to zero. Use **Update Balance** to correct it.
 - A back-dated transaction changes the chart from its own date. So does deleting it with the balance box checked.
 
 ## Bitcoin ETFs
 
 1. Enter a **Display Name**, such as your brokerage.
-2. For each fund, pick the **ETF** and enter **Shares**. **Date Purchased** is optional.
+2. For each fund, pick the **ETF** and enter **Shares**. **Date Purchased** is optional. Leave it blank and **Portfolio** starts the holding when you add it.
 3. Select **+ Add Another ETF** for more funds.
 4. Select **Add ETF Holdings**. You see **ETF Holdings Added!** Select **View Holdings** or **Connect Another Account**.
 
@@ -91,7 +92,7 @@ You also need a **Display Name** and at least one fund with shares. A row with *
   />
 </Frame>
 
-Supported funds: IBIT, FBTC, GBTC, ARKB, BITB, HODL, BTC (Grayscale Mini Trust), and MSBT.
+If your fund is missing, you can’t add it by dollar value. Supported funds include IBIT, FBTC, GBTC, ARKB, BITB, HODL, BTC (Grayscale Mini Trust), and MSBT.
 
 ### How the BTC amount is worked out
 
@@ -106,7 +107,7 @@ Open the ETF account.
 - **Add:** under **Add Holding**, pick the **ETF**, enter **Shares** and an optional **Date Purchased**, then select **Add**. The same rules apply: **Add** stays grayed out until **Shares** is above zero and the date isn't after today.
 - **Remove:** under **Holdings**, select **Remove** on the row. It goes right away, with no confirmation.
 
-To change a share count, remove the row and add it again.
+<Warning>Write down the ticker, shares and purchase date before you select **Remove**. To change the share count, add the row again with the original date.</Warning>
 
 <Frame caption="An ETF account and its holdings.">
   <img
@@ -128,4 +129,4 @@ Open the holding. Select **Remove Account**. Control Center asks first (**Remove
 
 <Warning>Removing deletes the account, its balance history, and its transactions or holdings. There is no undo.</Warning>
 
-Manual and ETF accounts can't be renamed yet. To rename one, remove it and add it again.
+You can’t rename manual or ETF accounts. Removing and adding an account again loses its history.

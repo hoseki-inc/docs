@@ -35,7 +35,7 @@ keywords:
     | --- | --- |
     | `ENOTFOUND` | The address is wrong or can't be found. Try the node's IP address. |
     | `ECONNREFUSED` | Wrong port, or the Electrum app isn't running. |
-    | `certificate` | Use **TCP**, or use your node's local address. |
+    | `certificate` | Check the server address and certificate. Match the protocol to your node. |
 
     - Select **Test Connection** in [Settings](/bitcoin-control-center/settings/app-settings#electrum-server-desktop) to check.
   </Accordion>
@@ -46,8 +46,8 @@ keywords:
     Control Center can't reach your Electrum server. **Last synced …** shows your last saved balances. **Can't reach Electrum** means not every wallet on screen has a saved sync time. It keeps retrying. Fix the connection above.
   </Accordion>
   <Accordion title="Tor won't start">
-    - Check your internet connection. Some networks block Tor.
-    - "Tor could not connect within two minutes": try again on another network.
+    - **Tor could not connect within two minutes.** If you used Tor before, [update to 1.5.1](/bitcoin-control-center/maintenance/updates). Quit fully and reopen the app. It now wakes Tor on startup.
+    - Keep **Connect via Tor** on. Select **Test Connection**. If it times out again, [contact support](/contact).
     - "Bundled Tor is missing": reinstall the desktop app.
   </Accordion>
   <Accordion title="Introduction: &quot;Couldn't connect through Tor&quot;, &quot;Turn on Tor to connect&quot;, or &quot;Couldn't connect to …&quot;">
@@ -86,11 +86,11 @@ keywords:
     Scans only list accounts with a balance above zero. Ledger also stops at the first empty account. Add the wallet by [xpub or descriptor](/bitcoin-control-center/accounts/xpub-and-descriptors) instead.
   </Accordion>
   <Accordion title="My xpub or descriptor won't paste">
-    You may have pasted a private key, such as an `xprv` or `zprv`. Control Center refuses them. Paste the public key or watch-only descriptor instead. See [Pasted a private key?](/bitcoin-control-center/accounts/xpub-and-descriptors#pasted-a-private-key)
+    Copy the whole watch-only descriptor. Leave the path intact. For BlueWallet, use **Show XPUB**. See [If an import fails](/bitcoin-control-center/accounts/xpub-and-descriptors#if-an-import-fails).
   </Accordion>
   <Accordion title="My total shows &quot;—&quot; or dropped">
     - "—" means a balance couldn't be confirmed. Select **Try Again**.
-    - A drop usually means an exchange needs **Reconnect**, or you archived a wallet. See [Home and Portfolio](/bitcoin-control-center/portfolio/home-and-portfolio#why-a-number-might-look-off).
+    - A drop usually means an exchange shows **Expired**, or you archived a wallet. See [Home and Portfolio](/bitcoin-control-center/portfolio/home-and-portfolio#why-a-number-might-look-off).
   </Accordion>
   <Accordion title="The success screen shows &quot;—&quot; or &quot;USD unavailable&quot;">
     Your account was still added.
@@ -98,11 +98,14 @@ keywords:
     - "—" means Control Center couldn't read the balance yet. For a wallet, check your [Electrum connection](#connection). For an exchange, open it and select **Refresh Balance**.
     - **USD unavailable** means no price source answered. Your BTC balance is fine. Check [Bitcoin price](/bitcoin-control-center/settings/app-settings#bitcoin-price) in Settings.
   </Accordion>
+  <Accordion title="Update or Add is disabled on a manual holding">
+    Use a decimal point and up to eight decimal places. Check the date. Use a positive amount even for **Sell** and **Transfer Out**. See [Manual Bitcoin](/bitcoin-control-center/accounts/manual-and-etfs#manual-bitcoin).
+  </Accordion>
   <Accordion title="I can't select Add ETF Holdings">
     A red field is blocking it. **Shares** must be a number above zero, with no commas. **Date Purchased** can't be after today. Also check you entered a **Display Name**. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
   </Accordion>
   <Accordion title="An exchange balance is counted twice">
-    You connected the same exchange twice. Open one, select **Remove Account**, and select **Remove** to confirm.
+    Compare both accounts and their history. If one is a duplicate, open it and select **Remove Account**. **Remove** deletes its history permanently.
   </Accordion>
 </AccordionGroup>
 
@@ -145,11 +148,14 @@ keywords:
 ## Exchanges
 
 <AccordionGroup>
+  <Accordion title="Strike shows Needs Review or the balance looks wrong">
+    Select **Refresh Balance**. Use **Choose Stacks** beside **Amount** to check the main balance and Stacks. **Unresolved** Stacks stay out until selected. For gaps, [import the activity CSV](/bitcoin-control-center/accounts/exchanges#strike-transaction-history).
+  </Accordion>
   <Accordion title="Exchange will not connect">
     <Frame caption="Exchange connection error.">
       <img
         src="/images/troubleshoot-exchange-error.png"
-        alt="Exchange connection failed error"
+        alt="Coinbase requires both API Key ID and API Key Secret"
       />
     </Frame>
 
@@ -163,11 +169,12 @@ keywords:
     | Message starts with | Fix |
     | --- | --- |
     | **This is not a valid API Key Secret.** | Re-copy the Coinbase secret (or paste the downloaded JSON) and try again. |
-    | **Invalid Strike API key** or **Strike API error** | Turn on **Read account balances**, or make a new key. |
-    | **Failed to fetch Kraken balance** | Turn on **Query Funds**. Paste Kraken's Private Key into **Secret Key**. |
-    | **Failed to list Coinbase accounts** | Check the key has **Read** access under **Coinbase App & Advanced Trade** and allows requests from any IP address. |
+    | **Invalid Strike API credentials.** | Check **Read account balances**. Watch for a brief error after **Continue**. |
+    | **Invalid Kraken API credentials.** | Check **Query Funds**, **Query Ledger Entries** and **Secret Key**. |
+    | **Invalid Coinbase API credentials.** | Check your API Key ID, **Read** permission and IP settings. |
+    | **Couldn't connect to … right now.** | Wait a few minutes and retry. |
     | **No BTC account found in Coinbase** | Create a BTC wallet in Coinbase first. |
-    | **Robinhood API auth failed** | The API key and private key don't match. Make a new pair. |
+    | **Invalid Robinhood API credentials.** | Check that you used the matching key pair. |
     | **We couldn't confirm which Robinhood account this key belongs to.** | Turn on **Read crypto accounts** for the key (or create a new key with it on) and try again. |
     | **This key belongs to a different … account.** | You're reconnecting with a key from another account on that exchange. Paste a key for the original account, or select **Connect as a new account instead**. |
 
@@ -177,16 +184,13 @@ keywords:
     | --- | --- |
     | **Your … API key was rejected. Reconnect your account.** | The key was revoked or stopped working. Create a new key and select **Reconnect Account**. |
     | **Couldn't refresh your … balance right now.** | The exchange didn't answer in time or returned a bad reply. Wait a moment and select **Refresh Balance**. |
-    | **Kraken error:** | Check the key still has **Query Funds**. Make a new key if needed. |
-    | **Coinbase error:** | Check the key still exists with **Read** access. |
     | **No BTC account found** | Your Coinbase BTC wallet is gone. Create one in Coinbase. |
-    | **No BTC balance found in Strike account** | Strike didn't return a BTC balance. This usually means it's zero. |
   </Accordion>
-  <Accordion title="Exchange shows &quot;Reconnect&quot;">
+  <Accordion title="Exchange shows &quot;Expired&quot;">
     Keys expire in Control Center after one year, or sooner if the key is revoked or rejected by the exchange, or after a restore without the key file. **Refresh Balance** may say "Exchange credentials are unavailable or expired." or "Your … API key was rejected." Create a new key. Open the account. Select **Reconnect Account**.
   </Accordion>
-  <Accordion title="&quot;API rate limit exceeded&quot;">
-    Strike or Robinhood is limiting requests. Wait a few minutes and select **Refresh Balance**.
+  <Accordion title="Strike connected at zero but refresh fails">
+    If Strike returns no Bitcoin balance, refresh can fail. Check your balance in Strike. Select **Refresh Balance** again later. Avoid adding a duplicate.
   </Accordion>
 </AccordionGroup>
 
@@ -194,7 +198,7 @@ keywords:
 
 <AccordionGroup>
   <Accordion title="A wallet is missing from the statement list">
-    Only **verified** self-custody wallets can go on statements. [Verify it](/bitcoin-control-center/accounts/verify-ownership). Exchanges, manual, and ETF holdings never appear.
+    The **Verified** count on **Accounts** includes connected exchanges. Only **verified** self-custody wallets can go on statements. [Verify it](/bitcoin-control-center/accounts/verify-ownership). Exchanges, manual, and ETF holdings never appear.
   </Accordion>
   <Accordion title="I can't pick recent dates">
     Statements must end at least 2 days ago, so recent transactions can confirm. They can start no earlier than April 2023 and cover up to 2 years.
@@ -207,8 +211,9 @@ keywords:
       />
     </Frame>
 
+    - **Start date must be before end date**? Check both dates and keep the range within two years.
     - Check your Electrum connection.
-    - On StartOS, make sure Mempool is running.
+    - On StartOS, check the configured Mempool instance.
     - "Generation was interrupted" means the app restarted. Generate it again.
     - See [If a statement fails](/bitcoin-control-center/statements/statements-and-hoseki-verified#if-a-statement-fails).
   </Accordion>
@@ -237,6 +242,9 @@ keywords:
   <Accordion title="&quot;Something went wrong&quot;">
     A page couldn't be displayed. Select **Reload**, or **Back to Home**. Still happening? [Contact support](/contact) and say which page you were on.
   </Accordion>
+  <Accordion title="I see a success message and then a refresh error">
+    Reopen **Accounts** and check what saved before you repeat a change. If a device reset succeeded, reopen the pending wallet to continue.
+  </Accordion>
   <Accordion title="I was signed out">
     Enter your PIN again. This happens when:
 
@@ -248,10 +256,10 @@ keywords:
     That's expected. It keeps running in the tray and locks. Use **Quit** in the tray menu to quit fully.
   </Accordion>
   <Accordion title="Mac says the app cannot be opened">
-    Download the official release from [bitcoincontrolcenter.com](https://www.bitcoincontrolcenter.com). Test builds are not notarized.
+    Download the signed, notarized Mac release from [bitcoincontrolcenter.com](https://www.bitcoincontrolcenter.com/#downloads). Open it from **Applications**.
   </Accordion>
   <Accordion title="Windows SmartScreen warning">
-    Select **More info** → **Run anyway**.
+    The Windows installer is unsigned. Check the download source before continuing. See [Install on Windows](/bitcoin-control-center/getting-started/install-desktop#install).
   </Accordion>
 </AccordionGroup>
 

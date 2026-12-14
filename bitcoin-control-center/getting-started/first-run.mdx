@@ -54,6 +54,8 @@ The steps are:
 
 Select **Not Now** to look around first. The introduction does not come back after you finish or skip it. Pressing **Esc** also skips it.
 
+If you see **Couldn’t save that**, the introduction may appear again. Check **Accounts** before repeating setup.
+
 ## 3. Choose an Electrum server (desktop)
 
 Control Center reads wallet balances from an **Electrum server**. Whoever runs it can see which addresses are yours and your IP address.
@@ -83,10 +85,10 @@ flowchart LR
 
 It's selected to start. It works right away, with nothing to set up.
 
-1. Optional: turn on **Connect via Tor** to hide your IP address from Blockstream. Tor can take a minute to start. Blockstream still sees your addresses.
+1. Optional: turn on **Connect via Tor** to hide your IP address from Blockstream. Allow up to two minutes. Blockstream still sees your addresses.
 2. Select **Continue**.
 
-**"Couldn't connect through Tor."** Try again, or turn off **Connect via Tor**.
+**Couldn't connect through Tor**? Select **Continue** to retry. Wait for the result before selecting **Skip**. Check the active server in **Settings** if you left early.
 
 ### My own node
 
@@ -94,7 +96,7 @@ It's selected to start. It works right away, with nothing to set up.
 2. On **Connect your node**, enter the **Address**, such as `mynode.local` or `192.168.1.20`. Find it in your node's Electrum server app, such as Electrs or Fulcrum.
 3. Use the **Port** and **Protocol** your node's Electrum app shows. The form starts on **SSL** and `50002`. Many home nodes use **TCP** on `50001`.
 4. For a `.onion` address, turn on **Connect via Tor** and use **TCP**.
-5. Select **Connect**. When it works, you see **Connected to your node** and move to the next step.
+5. Select **Connect**. The app briefly shows **Connected to your node** and advances. You can check **My node** in **Settings**.
 
 <Frame caption="Enter your node's Electrum address, port, and protocol.">
   <img

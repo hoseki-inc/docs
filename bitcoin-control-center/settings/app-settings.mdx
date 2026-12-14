@@ -83,11 +83,13 @@ Where wallet balances come from. Use your own server for the most privacy.
   />
 </Frame>
 
+- **Current connection** can be the name of a saved server. Check its address and status. **Blockstream (Public)** is the public server from the introduction.
 - **Saved connections:** up to 5. One is active. It shows **Connected**, **Connecting…**, **Checking…**, or **Disconnected**. Others show **Tor** or **Direct**.
 - **New connection:** enter **Name**, **Host**, **Port**, and **Protocol**. **Start with** can fill in **Blockstream (Public)**.
-- **Test Connection** checks it without switching. **Save** keeps it for later. **Save & Connect** saves and switches to it.
+- **Test Connection** checks it without switching. If you see **Connect without Tor?**, even a test will show the server your IP. Select **Cancel** to keep using Tor. **Save** keeps it for later. **Save & Connect** saves and switches to it.
 - To edit a saved connection, change its details. Then select **Save & Reconnect** (in use) or **Save & Connect** (not in use).
-- **Connect via Tor** sends Electrum requests through Tor. It's required for `.onion` addresses. Exchange and price requests, and statement lookups on mempool.space, do not use Tor.
+- **Connect via Tor** sends Electrum requests and update checks through Tor. It's required for `.onion` addresses. Exchange and price requests, and statement lookups on mempool.space, do not use Tor.
+- **Disconnected**? Select **Reconnect** to retry the active server.
 - **Delete** a connection with the trash icon. You can't delete the active one. Connect to another first.
 - **Limit reached. Delete one to add another.** You have 5 saved. Delete one first.
 - **Connection saved. Select Connect when you want to use it.** You saved without switching. Select **Connect** to use it.
@@ -110,7 +112,7 @@ Wallet makers like Trezor and Ledger run their own servers, but only for their o
 **More privacy:**
 
 1. Turn on **Connect via Tor**. It works with **Blockstream (Public)**. Syncing is slower, but the server can't see your IP. Exchange and price requests still use your normal connection.
-2. Choose **My own server** to keep everything on your own node.
+2. Choose **My own server** to keep wallet lookups on your node.
 
 With Tor, Blockstream still sees which addresses you check and can tell they were checked together (likely the same wallet), but it can't tie them to your IP. Only **My own server** avoids that.
 
@@ -126,13 +128,13 @@ flowchart LR
 | Message | Meaning |
 | --- | --- |
 | **Starting Tor… n%** | Tor is starting. It can take up to two minutes. **Test Connection** and **Connect** wait until it's ready. |
-| **Tor could not connect within two minutes. Check your network.** | Check your internet. Then select **Test Connection** to try Tor again. |
+| **Tor could not connect within two minutes.** | [Update to 1.5.1](/bitcoin-control-center/maintenance/updates) if needed. Quit fully, reopen and select **Test Connection**. |
 | **Tor ready** | Connected through Tor. |
 | **Onion addresses need Tor** | Turn on **Connect via Tor**. |
 | **This connection needs Tor** | You tried to turn Tor off for a `.onion` address. Select **Keep Tor on**. |
 | **Connect without Tor?** | You turned Tor off. The server will see your IP address. |
 | **Bundled Tor is missing** | Reinstall the desktop app. |
-| **Tor could not start.**, **Tor stopped unexpectedly.**, or **Tor did not open its local proxy.** | Quit fully and reopen the app. Still failing? Reinstall it, or turn off **Connect via Tor**. |
+| **Tor could not start.**, **Tor stopped unexpectedly.**, or **Tor did not open its local proxy.** | Quit fully and reopen the app. Still failing? Reinstall it, or [contact support](/contact). |
 
 ## What's not in Settings
 
