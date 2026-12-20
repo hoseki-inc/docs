@@ -17,7 +17,7 @@ Control Center is in the **Start9 Community Registry**. Install it from the Star
 
 ## Before you start
 
-Sync Bitcoin and Electrs first. Install Mempool unless you plan to use another instance.
+Sync Bitcoin, Electrs, and Mempool first.
 
 | Service | Why it is needed |
 | --- | --- |
@@ -53,7 +53,7 @@ Sync Bitcoin and Electrs first. Install Mempool unless you plan to use another i
 
 In StartOS, open Control Center → **Actions** → **Configure**. Saving restarts the service.
 
-- **Mempool URL Override:** leave blank to use your Mempool service. Enter an HTTP or HTTPS URL to use another instance. StartOS then drops the local Mempool requirement. Clear the field to switch back.
+- **Mempool URL Override:** leave blank to use your Mempool service. Enter an HTTP or HTTPS URL (without credentials, query strings, or `#` fragments) to read Mempool data from another instance instead. StartOS still requires the local Mempool service to be installed and running. Clear the field to switch back.
 - **Log Level:** keep **Info** unless support asks for **Debug**.
 
 StartOS has no Electrum or Tor settings in the app. It always uses your Electrs.

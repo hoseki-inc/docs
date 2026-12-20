@@ -96,5 +96,6 @@ Open **Accounts** first. If the wallet is **Pending**, select **Continue** to re
 | --- | --- |
 | **Couldn't verify this account** (xpub or descriptor) | Sign the exact message with the exact address shown. Paste the signature unchanged, with no extra spaces or line breaks. |
 | **Invalid signature** | Ledger or Trezor: sign with the same device, passphrase, and account you added. COLDCARD Q or Keystone: the signed QR couldn't be read. Scan it again. |
-| **The signing process did not complete successfully.** | COLDCARD (MicroSD): upload the file ending `-signed.txt`, not the original. QR devices: sign on the device and account you added. |
+| **Invalid file. Please check your file and try again.** | COLDCARD (MicroSD): upload the signed file ending `-signed.txt`, not the original unsigned `hoseki-ownership-claim.txt`. |
+| **The signing process did not complete successfully.** | Check the reason shown. Sign the current message on the exact device and account you added. |
 | **File not downloaded or copied** | Download or copy the message file before you select **Next**. |

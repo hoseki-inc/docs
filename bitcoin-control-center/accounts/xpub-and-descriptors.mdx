@@ -61,7 +61,7 @@ The wallet shows as **Unverified**. Its balance and history update like any othe
 | Input | Example start | Notes |
 | --- | --- | --- |
 | Single-signature descriptor | `wpkh(`, `sh(wpkh(`, `pkh(`, `tr(` | Includes the script type. You can paste the receive and change lines together. |
-| Multisig descriptor | `wsh(sortedmulti(` | Key origins are optional. Exports with `Ypub` or `Zpub` keys, such as from Casa, work too. |
+| Multisig descriptor | `wsh(sortedmulti(` | Key origins are optional for standard `xpub` descriptors. Exports with `Ypub` or `Zpub` keys (such as from Casa) work when enough keys include their origins. |
 | `zpub` | `zpub6…` | Native SegWit |
 | `ypub` | `ypub6…` | Nested SegWit |
 | `xpub` | `xpub6…` | You pick the script type |

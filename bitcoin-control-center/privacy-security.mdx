@@ -37,9 +37,9 @@ flowchart LR
 | --- | --- | --- |
 | Your Electrum server | The addresses you track, and your IP address | Use your own server. Use Tor for remote servers. |
 | Exchanges | Requests made with your API key | Use read-only keys. |
-| Price source | Price requests, no wallet data | Use your own Mempool on StartOS. |
+| Price source | Price requests, no wallet data. On desktop, historical daily prices for the price chart and statements come from mempool.space. | Use your own Mempool on StartOS. |
 | mempool.space (desktop statements) | Your IP address and the transactions on your statement | Set **Statement data** to **Configured Electrum server**. |
-| bitcoincontrolcenter.com | Update checks include the version and platform at most once per UTC day. They send no wallet data or device ID. A direct connection shows your IP. | On desktop, **Connect via Tor** routes checks through Tor. If Tor is unavailable, the check waits or skips. |
+| bitcoincontrolcenter.com | Update checks on desktop and StartOS include the version and platform at most once per UTC day. They send no wallet data or device ID. A direct connection shows your IP. | On desktop, **Connect via Tor** routes checks through Tor (if Tor is unavailable, the check waits or skips). StartOS checks directly. |
 | This help center | Only when you select the **?** (Help) icon: your app version, platform, and which screen you were on. No wallet data. | Open the help center in your browser instead. |
 
 <Warning>

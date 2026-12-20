@@ -46,7 +46,7 @@ keywords:
     Control Center can't reach your Electrum server. **Last synced …** shows your last saved balances. **Can't reach Electrum** means not every wallet on screen has a saved sync time. It keeps retrying. Fix the connection above.
   </Accordion>
   <Accordion title="Tor won't start">
-    - **Tor could not connect within two minutes.** If you used Tor before, [update to 1.5.1](/bitcoin-control-center/maintenance/updates). Quit fully and reopen the app. It now wakes Tor on startup.
+    - **Tor could not connect within two minutes.** If you used Tor before, [update to 1.5.1 or later](/bitcoin-control-center/maintenance/updates). Quit fully and reopen the app. It now wakes Tor on startup.
     - Keep **Connect via Tor** on. Select **Test Connection**. If it times out again, [contact support](/contact).
     - "Bundled Tor is missing": reinstall the desktop app.
   </Accordion>
@@ -96,13 +96,13 @@ keywords:
     Your account was still added.
 
     - "—" means Control Center couldn't read the balance yet. For a wallet, check your [Electrum connection](#connection). For an exchange, open it and select **Refresh Balance**.
-    - **USD unavailable** means no price source answered. Your BTC balance is fine. Check [Bitcoin price](/bitcoin-control-center/settings/app-settings#bitcoin-price) in Settings.
+    - **USD unavailable** (or **USD value unavailable** on Home) means no price source answered. Your BTC balance is fine. Check [Bitcoin price](/bitcoin-control-center/settings/app-settings#bitcoin-price) in Settings.
   </Accordion>
   <Accordion title="Update or Add is disabled on a manual holding">
     Use a decimal point and up to eight decimal places. Check the date. Use a positive amount even for **Sell** and **Transfer Out**. See [Manual Bitcoin](/bitcoin-control-center/accounts/manual-and-etfs#manual-bitcoin).
   </Accordion>
   <Accordion title="I can't select Add ETF Holdings">
-    A red field is blocking it. **Shares** must be a number above zero, with no commas. **Date Purchased** can't be after today. Also check you entered a **Display Name**. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
+    Check every field. **Shares** must be a plain number above zero with no commas (typing a comma clears the field). **Date Purchased** can't be after today, and **Display Name** is required. See [Bitcoin ETFs](/bitcoin-control-center/accounts/manual-and-etfs#bitcoin-etfs).
   </Accordion>
   <Accordion title="An exchange balance is counted twice">
     Compare both accounts and their history. If one is a duplicate, open it and select **Remove Account**. **Remove** deletes its history permanently.
@@ -177,6 +177,7 @@ keywords:
     | **Invalid Robinhood API credentials.** | Check that you used the matching key pair. |
     | **We couldn't confirm which Robinhood account this key belongs to.** | Turn on **Read crypto accounts** for the key (or create a new key with it on) and try again. |
     | **This key belongs to a different … account.** | You're reconnecting with a key from another account on that exchange. Paste a key for the original account, or select **Connect as a new account instead**. |
+    | **Couldn't confirm which … account this reconnect belongs to.** | Cancel and add it from **Accounts** → **Add Account** as a new account instead. |
 
     **Refresh Balance** on an account you already added shows different messages:
 
@@ -198,7 +199,7 @@ keywords:
 
 <AccordionGroup>
   <Accordion title="A wallet is missing from the statement list">
-    The **Verified** count on **Accounts** includes connected exchanges. Only **verified** self-custody wallets can go on statements. [Verify it](/bitcoin-control-center/accounts/verify-ownership). Exchanges, manual, and ETF holdings never appear.
+    On **Accounts**, **Verified** counts only verified self-custody wallets; exchanges appear under **Connected**. Only **Verified** wallets can go on statements. [Verify it](/bitcoin-control-center/accounts/verify-ownership). Exchanges, manual, and ETF holdings never appear.
   </Accordion>
   <Accordion title="I can't pick recent dates">
     Statements must end at least 2 days ago, so recent transactions can confirm. They can start no earlier than April 2023 and cover up to 2 years.
@@ -259,7 +260,7 @@ keywords:
     Download the signed, notarized Mac release from [bitcoincontrolcenter.com](https://www.bitcoincontrolcenter.com/#downloads). Open it from **Applications**.
   </Accordion>
   <Accordion title="Windows SmartScreen warning">
-    The Windows installer is unsigned. Check the download source before continuing. See [Install on Windows](/bitcoin-control-center/getting-started/install-desktop#install).
+    The Windows installer is signed and timestamped, though SmartScreen can still warn on early downloads. Check that you downloaded it from bitcoincontrolcenter.com and that Windows shows a verified publisher. See [Install on Windows](/bitcoin-control-center/getting-started/install-desktop#install).
   </Accordion>
 </AccordionGroup>
 

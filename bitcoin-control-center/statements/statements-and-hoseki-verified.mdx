@@ -76,7 +76,7 @@ No verified wallets yet? The heading says **First, Connect an Account.** Select 
     Open **Contact Information**. **Name** comes from [Settings](/bitcoin-control-center/settings/app-settings). **Address** prints exactly as you type it.
   </Step>
   <Step title="Select Accounts">
-    All verified wallets are checked. Started from **Portfolio**? Only the wallets you filtered to are checked. Check or uncheck any you want. Archived wallets aren't listed.
+    All verified wallets are checked. Started from **Portfolio**? If you filtered to verified wallets, only those are checked; if you filtered to only exchanges, manual, or ETF accounts, all verified wallets are checked; if you filtered to only unverified wallets, none are checked. Check or uncheck any you want. Archived wallets aren't listed.
   </Step>
   <Step title="Generate">
     Select **Generate Statement**. It can take a few minutes. You can close the progress screen and come back from **Statements**.
@@ -97,7 +97,7 @@ No verified wallets yet? The heading says **First, Connect an Account.** Select 
 
 | Rule | Why |
 | --- | --- |
-| Earliest start: April 2, 2023 | Price history for statements starts then. |
+| Earliest start: April 1, 2023 (April 2 in UTC+ time zones) | Price history for statements starts then. |
 | Latest end: 2 days ago | So recent transactions have time to confirm. |
 | Longest range: 2 years | Make two statements for longer periods. You see "Statement date range cannot exceed 2 years" after you select **Generate Statement**. |
 
@@ -118,12 +118,12 @@ Both formats use the same file name for a given statement. Rename the first PDF 
 - **Provided by user** shows your name and address, if you added them.
 - A summary table: opening balance, money out, money in, and closing balance per wallet.
 - Under a wallet, **Ownership proven** and the date of its latest completed signature, when Control Center saved one.
-- A page of transactions for each wallet. Unconfirmed transactions show "PENDING".
-- Your total in BTC. Non-USD statements also show an approximate value in that currency.
+- A page of confirmed transactions for each wallet. Unconfirmed transactions are left out.
+- Your total in BTC and an approximate value in your chosen currency (USD, CAD, GBP, or EUR).
 
 The footer says wallet balances and transactions come from the Bitcoin blockchain, and each included wallet passed a proof-of-control signature in Bitcoin Control Center.
 
-Currency values are approximate. They use saved daily prices from Mempool.
+Currency values are approximate. They use saved daily prices from mempool.space (labeled **configured mempool** when using a self-hosted Mempool instance), and may use a nearby day's saved rate.
 
 ## Ownership proven
 
@@ -135,7 +135,7 @@ See [Verify ownership](/bitcoin-control-center/accounts/verify-ownership) for ho
 
 ## Manage statements
 
-Open **Statements**. Switch between card and list view.
+Open **Statements**. Switch between card and list view (card view shows each statement's date period; list view shows generation date and status).
 
 - **View** opens a statement. Select **Download** there to save it.
 - To delete, select the trash icon, or **Delete** on an open statement. Confirm. This can't be undone. Statement numbers are not reused.
@@ -156,7 +156,10 @@ To keep lookups on your own server, open **Settings** → **Statement data** →
 | **Generation was interrupted.** | The app restarted during generation. Generate it again. |
 | **Couldn't get Bitcoin prices for this statement.** | Check your internet connection. On StartOS, check Mempool is running. |
 | **Couldn't load all transactions.** | Check your Electrum connection or statement data source. Try again. |
+| **Statements must start on or after April 1, 2023.** | Pick April 1, 2023 or later (April 2 in UTC+ time zones). |
 | **Statement date range cannot exceed 2 years** | Pick a shorter range. |
-| **Statements must end at least 2 days ago** | Move the end date back. |
+| **Statements must end at least 2 days ago…** | Move the end date back. |
 | **Start date must be before end date** | Pick an earlier start date. |
+| **Account "…" was archived while generating the statement** | Restore the wallet from **Archived** on **Accounts**, or generate a statement without it. |
+| **Failed to render statement** | Reload the page, or generate the statement again. |
 | **Statement not downloaded** | Select **Download** again. |
