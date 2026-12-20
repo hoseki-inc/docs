@@ -34,7 +34,7 @@ The third choice, **xpub or Descriptor**, tracks a wallet's live balance. See [T
 For cold storage, paper wallets, or Bitcoin held elsewhere.
 
 1. Enter a **Display Name** and **Balance (BTC)**.
-2. Set **As of Date** to today or an earlier date. It defaults to today. The **Portfolio** chart starts the holding on this date.
+2. Set **As of Date** to today or an earlier date. It defaults to today (a future date is saved as today). The **Portfolio** chart starts the holding on this date.
 3. Select **Add Holding**. You see **Holdings Added!** Select **View Holdings** or **Connect Another Account**.
 
 <Frame caption="Name and amount.">
@@ -57,7 +57,7 @@ Open the holding from **Accounts**.
   />
 </Frame>
 
-- **Update Balance:** enter the new total and its date. Select **Update**. The chart changes from that date.
+- **Update Balance:** enter the new total and its date. Select **Update**. Choosing an earlier date replaces your current balance and removes any saved balance snapshots after that date. If you see **Balance cannot be less than net transaction total**, log a **Sell** or **Transfer Out** (or delete a transaction) first.
 - **Add Transaction:** log a **Buy**, **Sell**, **Transfer In**, or **Transfer Out**. Check **Add this amount to balance** to update the balance too (it adds for Buy / Transfer In and subtracts for Sell / Transfer Out).
 
 If a field turns red, use a decimal point and up to eight decimal places. Leave out commas and minus signs. A balance can be zero. A transaction must be above zero. Both have a limit of 21,000,000 BTC.
@@ -79,7 +79,7 @@ If a field turns red, use a decimal point and up to eight decimal places. Leave 
 <Note>
 **Add ETF Holdings** stays grayed out until the form is valid. A field turns red when:
 
-- **Shares** is zero, below zero, or not a plain number. Use digits and a decimal point only, like `12.5`.
+- **Shares** is zero, below zero, or not a plain number. Use digits and a decimal point only, like `12.5` (typing a comma clears the field).
 - **Date Purchased** is after today. The date picker stops at today.
 
 You also need a **Display Name** and at least one fund with shares. A row with **Shares** left blank is skipped.

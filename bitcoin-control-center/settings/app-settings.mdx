@@ -41,7 +41,7 @@ Open **Settings** with the gear icon at the top right. Changes save as you make 
 
 ## Bitcoin price
 
-Sets where the Bitcoin price comes from. Price requests include no wallet information.
+Sets where the live Bitcoin price comes from. Price requests include no wallet information. On desktop, historical daily prices for the Home **Bitcoin Price** chart and **Statements** still come from **mempool.space** (on StartOS, they use your Mempool service and only fall back to **mempool.space** while **Allow fallbacks** is on).
 
 | Option | Notes |
 | --- | --- |
@@ -85,7 +85,7 @@ Where wallet balances come from. Use your own server for the most privacy.
 
 - **Current connection** can be the name of a saved server. Check its address and status. **Blockstream (Public)** is the public server from the introduction.
 - **Saved connections:** up to 5. One is active. It shows **Connected**, **Connecting…**, **Checking…**, or **Disconnected**. Others show **Tor** or **Direct**.
-- **New connection:** enter **Name**, **Host**, **Port**, and **Protocol**. **Start with** can fill in **Blockstream (Public)**.
+- **New connection:** enter **Name**, **Host**, **Port**, and **Protocol**. **Start with** fills Host, Port, and Protocol for **Blockstream (Public)**; enter a **Name** to enable **Save** and **Save & Connect**.
 - **Test Connection** checks it without switching. If you see **Connect without Tor?**, even a test will show the server your IP. Select **Cancel** to keep using Tor. **Save** keeps it for later. **Save & Connect** saves and switches to it.
 - To edit a saved connection, change its details. Then select **Save & Reconnect** (in use) or **Save & Connect** (not in use).
 - **Connect via Tor** sends Electrum requests and update checks through Tor. It's required for `.onion` addresses. Exchange and price requests, and statement lookups on mempool.space, do not use Tor.
@@ -93,7 +93,7 @@ Where wallet balances come from. Use your own server for the most privacy.
 - **Delete** a connection with the trash icon. You can't delete the active one. Connect to another first.
 - **Limit reached. Delete one to add another.** You have 5 saved. Delete one first.
 - **Connection saved. Select Connect when you want to use it.** You saved without switching. Select **Connect** to use it.
-- **This connection changed in another window.** Reload the page, then save again.
+- **This connection changed in another window.** Select **Reload connection**, then save again.
 
 A node you connected in the introduction is listed as **My node**.
 
@@ -128,7 +128,7 @@ flowchart LR
 | Message | Meaning |
 | --- | --- |
 | **Starting Tor… n%** | Tor is starting. It can take up to two minutes. **Test Connection** and **Connect** wait until it's ready. |
-| **Tor could not connect within two minutes.** | [Update to 1.5.1](/bitcoin-control-center/maintenance/updates) if needed. Quit fully, reopen and select **Test Connection**. |
+| **Tor could not connect within two minutes.** | [Update to 1.5.1 or later](/bitcoin-control-center/maintenance/updates) if needed. Quit fully, reopen and select **Test Connection**. |
 | **Tor ready** | Connected through Tor. |
 | **Onion addresses need Tor** | Turn on **Connect via Tor**. |
 | **This connection needs Tor** | You tried to turn Tor off for a `.onion` address. Select **Keep Tor on**. |

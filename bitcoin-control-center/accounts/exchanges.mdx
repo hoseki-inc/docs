@@ -83,7 +83,7 @@ Control Center reads your exchange balance with an **API key** you create on the
     2. In Robinhood Crypto settings, create an API credential with your **public** key. Under **Permissions**, check **Read crypto accounts**, **Read crypto holdings**, and **Read crypto orders**. Leave trading and withdrawal permissions unchecked.
     3. Fill in **Account Name**, **API Key** (`rh-api-…`) and **Private Key (Base64)**.
 
-    <Note>Robinhood connect works with US Robinhood Crypto accounts only. It does not cover Bitstamp Europe.</Note>
+    <Note>Robinhood connect works with US Robinhood Crypto accounts only (not Bitstamp Europe). It tracks your current balance from connection forward and does not import past order history into Portfolio charts.</Note>
 
     <Frame caption="Robinhood fields and setup steps.">
       <img
@@ -136,7 +136,7 @@ Select **Choose Stacks**, adjust the boxes and select **Save**. Your choices aff
 | Badge | What to do |
 | --- | --- |
 | **New Stack** | Review the row marked **New**. Opening the picker clears the notice, even if you select **Cancel**. |
-| **Needs Review** | Strike names changed. Check each **Unresolved** Stack you want to count, then select **Save**. |
+| **Needs Review** | Strike names changed. Check each **Unresolved** Stack you want to count, then select **Save**. Opening the picker clears this notice even if you select **Cancel**, while leaving unresolved Stacks excluded. |
 
 <Frame caption="Unresolved Stacks stay out of your total until you include them.">
   <img src="/images/accounts-strike-review.png" alt="Choose Stacks with a name change warning and an unchecked Emergency Stack" />
@@ -160,7 +160,7 @@ To fix it, create a new key. Open the account. Select **Reconnect Account**. You
 
 <Warning>For Strike, use a key from the same account. Control Center can't check the account identity. Using a different account mixes its balance with the saved history. If the picker appears, review your Stacks before confirming.</Warning>
 
-For Coinbase, Kraken and Robinhood, a key for a **different** account can block the reconnect (**Different Coinbase account**, or your exchange's name) so two accounts don't merge. Paste a key for the original account, or select **Connect as a new account instead**.
+For Coinbase, Kraken and Robinhood, a key for a **different** account can block the reconnect (**Different Coinbase account**, or your exchange's name) so two accounts don't merge. Paste a key for the original account, or select **Connect as a new account instead**. If you see **Couldn't confirm which … account this reconnect belongs to**, cancel and add it from **Accounts** → **Add Account** instead.
 
 For Robinhood, make sure **Read crypto accounts** is enabled on the key so Control Center can confirm it matches the same account.
 
@@ -181,7 +181,8 @@ Use the activity export for Stacks. It names the Stacks so Control Center can le
 | What you see | What to do |
 | --- | --- |
 | **Your imported history is off from your balance** | Check your Stack choices. Import the activity export for the missing dates. |
-| **This looks like a monthly statement** | **Import Anyway** can leave a gap in history. Use the activity export instead, including for reversed transactions. |
+| **This looks like a monthly statement** | **Import Anyway** can leave a gap in history. Use the activity export instead. |
+| **This statement includes a reversed transaction.** | Use **Activity** → **Generate Report** in Strike and upload that CSV instead of a monthly statement. |
 | **Please upload the CSV export, not the PDF.** | Download the CSV from Strike. |
 | **No Bitcoin transactions found.** | Check the date range and file. |
 | Import stopped partway | Drop the same file again. Control Center skips duplicates. |
@@ -198,4 +199,4 @@ Strike history counts in **Portfolio**. Only verified wallets go on [proof-of-ow
 
 - **Connect each key once.** Connecting the same exchange twice counts its balance twice.
 - **Exchanges are not on statements.** Statements cover self-custody wallets only. Ask your exchange for its own statement.
-- **Exchange accounts can't be renamed** in Control Center.
+- **Exchange accounts can't be renamed** while connected (Robinhood and Strike let you edit the name when you reconnect).

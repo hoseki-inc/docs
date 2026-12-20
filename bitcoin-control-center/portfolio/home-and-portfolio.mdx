@@ -32,12 +32,12 @@ USD is your BTC total × the current Bitcoin price from your [price source](/bit
 | --- | --- |
 | Total | Your BTC total and its USD value now. |
 | **Last 30 Days** chart | Your BTC total over the last 30 days. |
-| **30d Change** | BTC total now minus 30 days ago. USD is that change at today's price. Hidden while an account's history is still loading. |
+| **30d Change** | BTC total now minus 30 days ago. USD is that change at today's price. Shows "—" while an account's history is still loading. |
 | **Accounts** | How many accounts you track. |
 | **Bitcoin Price** | USD price, with **7D**, **30D**, **6M**, or **1Y** history. Refreshes every 5 minutes. |
 | **Recent Statements** | Your last three statements. |
 
-The same sync status as Portfolio shows next to **Last 30 Days** when balances are updating or out of date. See [Sync status](#sync-status).
+Wallet balance sync status (**Updating balances**, **Last synced**, or **Can't reach Electrum**) also shows next to **Last 30 Days** when balances are updating or out of date, and in the **Accounts** header. See [Sync status](#sync-status).
 
 **Some holdings data is unavailable** means Control Center couldn't confirm your balances. Select **Try Again**, or wait—Home and account pages recover automatically once Electrum or the price source answers. Still there? Check your [Electrum connection](/bitcoin-control-center/help/troubleshooting#connection).
 
@@ -52,7 +52,7 @@ The same sync status as Portfolio shows next to **Last 30 Days** when balances a
 
 ### Filter by account
 
-Select accounts on the left to see just those. **All accounts** shows everything. On a narrow window, use the **Filter accounts** button instead.
+Select accounts on the left to see just those. **All accounts** shows everything. On a narrow window, select the **All accounts** (or current filter) button instead.
 
 - **Generate Statement** checks the verified wallets you filtered to. If your filter has none, check the wallets you want on the next screen.
 - Select an **Expired** exchange to reconnect it. It stays out of the chart until then.
@@ -74,7 +74,7 @@ flowchart LR
 
 ### Sync status
 
-Next to the account name, a dot shows how fresh the numbers are.
+Next to the account name (and in the **Accounts** header), a status label shows how fresh the numbers are.
 
 | Status | Meaning |
 | --- | --- |
@@ -82,7 +82,7 @@ Next to the account name, a dot shows how fresh the numbers are.
 | **Updating balances** or **Updating history** | Working. The page refreshes itself. |
 | **Last synced …** (amber) | Your Electrum server can't be reached. Showing the last saved balances. |
 | **Can't reach Electrum** (amber) | Your Electrum server can't be reached. Not every wallet on screen has a saved sync time. |
-| **History unavailable** (red) | History couldn't load. It retries automatically. |
+| **History unavailable** (red) | History couldn't load. Wallet backfills retry automatically; for a date-range error, select **Try again**. |
 
 Seeing **Last synced** or **Can't reach Electrum** for a while? Check your [Electrum connection](/bitcoin-control-center/help/troubleshooting#connection).
 

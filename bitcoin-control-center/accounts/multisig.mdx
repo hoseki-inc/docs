@@ -125,8 +125,9 @@ When enough keys are verified, the wallet becomes **verified**.
 - **"Not a match"** means the device's key isn't in this descriptor. Check you picked the right device, passphrase, and account.
 - **"Unusual derivation path"** warnings on the device are normal. Each key signs with its own simple address.
 - **Trezor** can't sign for keys on `m/45'` or custom paths. Use another device for those keys.
+- **Resuming a tracked multisig:** if you started verifying an already-tracked (**Unverified**) multisig and left before meeting quorum, open **Add Account** → **Multisig** and load its descriptor again to resume signing.
 - **Replace a device:** on an identified key, select **Replace this device?** → **Connect New Device**.
 
-After it's verified, select any key avatar to see its details or rename it.
+After it's verified, select any verified or identified key avatar to see its details or rename it (unsigned keys can't be opened).
 
 <Tip>Delete the descriptor file from your computer when you finish. It reveals all your addresses.</Tip>
